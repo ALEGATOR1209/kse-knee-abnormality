@@ -122,6 +122,40 @@ Per label after epoch 6, next to the best frozen head trained on the same 612 kn
 
 - The score was still rising after epoch 6. The epochs were scored on the test knees, so do not pick the best epoch from this table.
 
+### 1,971 training knees
+
+Same settings, more data: 1,971 gemma-labelled training knees, the same 58 expert test knees, 9,826 series (327,467 slices,
+16.4 GB in memory). About 17 minutes per epoch, GPU memory peak 7.7 GB.
+
+| Epoch | Training loss | Mean AUC on the expert knees | Same epoch with 612 knees |
+|---|---|---|---|
+| 1 (only the head is trained) | 0.520 | 0.655 | 0.592 |
+| 2 | 0.484 | 0.709 | 0.676 |
+| 3 | 0.452 | 0.752 | 0.700 |
+| 4 | 0.431 | 0.760 | 0.708 |
+| 5 | 0.411 | 0.769 | 0.721 |
+| 6 | 0.388 | 0.762 | 0.729 |
+
+Per label after epoch 6:
+
+| Label | 612 knees, epoch 6 | 1,971 knees, epoch 6 |
+|---|---|---|
+| ACL | 0.659 | 0.691 |
+| MCL | 0.571 | 0.644 |
+| Medial Meniscus | 0.713 | 0.683 |
+| Lateral Meniscus | 0.750 | 0.733 |
+| Medial OA | 0.859 | 0.921 |
+| Lateral OA | 0.797 | 0.805 |
+| PF OA | 0.725 | 0.759 |
+| Effusion | 0.751 | 0.910 |
+| Synovitis | 0.737 | 0.732 |
+| Baker's | 0.783 | 0.759 |
+| Contusion | 0.676 | 0.802 |
+| Fracture | 0.722 | 0.708 |
+| **Mean** | 0.729 | 0.762 |
+
+- With 1,971 knees the score stopped rising after epoch 5, while the training loss kept falling.
+
 ## 5. 1,971 training knees, precomputed embeddings (`train_on_full_embeddings.ipynb`)
 
 Frozen I-JEPA ViT-H, slice embeddings taken from the Kaggle run over the whole dataset (no images used locally).
