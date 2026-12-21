@@ -122,6 +122,42 @@ Per label after epoch 6, next to the best frozen head trained on the same 612 kn
 
 - The score was still rising after epoch 6. The epochs were scored on the test knees, so do not pick the best epoch from this table.
 
-Sections 1–2 and sections 3–4 use different test knees and different training sizes, so compare them only roughly.
+## 5. 1,971 training knees, precomputed embeddings (`train_on_full_embeddings.ipynb`)
+
+Frozen I-JEPA ViT-H, slice embeddings taken from the Kaggle run over the whole dataset (no images used locally).
+Train: 1,971 knees labelled by gemma. Test: the same 58 expert-labelled knees. 9,826 series, 330,346 slices.
+One series per series type per knee; if a knee has two of a type, the one listed later in `train_series.csv` is used
+(sections 3–4 used the one with the higher SeriesNumber, which differs for about 8% of the series).
+
+| Head | Mean AUC |
+|---|---|
+| Mean + logistic regression | 0.748 |
+| Attention model (5 runs: 0.710, 0.718, 0.713, 0.740, 0.761) | 0.728 ± 0.022 |
+
+| Label | Train yes (of 1,971) | Test yes (of 58) | Mean + logistic regression | Attention model |
+|---|---|---|---|---|
+| ACL | 325 | 24 | 0.663 | 0.653 |
+| MCL | 238 | 9 | 0.694 | 0.593 |
+| Medial Meniscus | 831 | 26 | 0.707 | 0.710 |
+| Lateral Meniscus | 306 | 23 | 0.678 | 0.726 |
+| Medial OA | 670 | 15 | 0.902 | 0.870 |
+| Lateral OA | 385 | 11 | 0.791 | 0.789 |
+| PF OA | 697 | 21 | 0.763 | 0.701 |
+| Effusion | 1,164 | 35 | 0.865 | 0.901 |
+| Synovitis | 420 | 27 | 0.691 | 0.726 |
+| Baker's | 520 | 12 | 0.837 | 0.660 |
+| Contusion | 453 | 19 | 0.776 | 0.762 |
+| Fracture | 115 | 18 | 0.607 | 0.651 |
+| **Mean** | | | 0.748 | 0.728 |
+
+Frozen I-JEPA by number of training knees (mean AUC on the 58 expert knees):
+
+| Training knees | Mean + logistic regression | Attention model |
+|---|---|---|
+| 396 | 0.692 | 0.659 ± 0.016 |
+| 612 | 0.692 | 0.672 ± 0.012 |
+| 1,971 | 0.748 | 0.728 ± 0.022 |
+
+Sections 1–2 and sections 3–5 use different test knees and different training sizes, so compare them only roughly.
 The 58 test knees are few (9 to 35 "yes" per label): single-label AUCs are very noisy, and differences of a few
 points in the mean are within the noise.
